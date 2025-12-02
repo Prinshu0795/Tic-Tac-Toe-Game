@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prinshu's Neon Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUHJpbnNodSdzIE5lb24gVGljIFRhYyBUb2UiLCJzaG9ydF9uYW1lIjoiTmVvbiBUVFQiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBhMGEwZiIsInRoZW1lX2NvbG9yIjoiIzAwZmZmZiIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUIzY0dGemFHbDBkM0l1YVc5dVkyOWthVzUwSWlCUVhBeUlhRzl5YzJWeWRtVnliM0JwYm1jNUlpd3ZjR0ZuWlM1alpYZGlPaDBkSE1pTnpJd01qVXdNak16TVRnNU1EVXVTbVZ6ZFcxcGJtYzlJblpwYmowaU5URXNJblpoWTJWemFYUm9kR1ZwZEdVeU1pSXNJbTl6YkQwaU5qWTVNREl6TVRZNU1qazJJaXdpWTJWeklpd2laWGhQQ0FKSWpvaVkyaDBkSEl8SUdGdGN6dU1IQWdkR2c5IiwiZm9ybWF0Ijoic3ZnIiwic2l6ZXMiOiIxOTJ4MTkyIn1dfQ==","sizes":"192x192","type":"image/svg+xml"} />
+  <meta name="theme-color" content="#00ffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div class="loading-screen" id="loading">
+    <div class="neon-logo">
+      <h1>TTT</h1>
+      <div class="glitch">Prinshu's Tic Tac Toe</div>
+    </div>
+  </div>
+
+  <div class="app" role="application" aria-label="Prinshu's Advanced Tic Tac Toe">
+    <header>
+      <h1>Neon Tic Tac Toe</h1>
+      <div class="controls">
+        <button class="btn" id="undoBtn" title="Undo last move">↶ Undo</button>
+        <button class="btn ghost" id="resetAllBtn" title="Reset scores & board">Reset All</button>
+      </div>
+    </header>
+
+    <aside class="panel" aria-hidden="false">
+      <div class="scoreboard">
+        <div class="score">
+          <h3>Player O</h3>
+          <strong id="scoreO">0</strong>
+        </div>
+        <div class="score">
+          <h3>Draws</h3>
+          <strong id="scoreD">0</strong>
+        </div>
+        <div class="score">
+          <h3>Player X</h3>
+          <strong id="scoreX">0</strong>
+        </div>
+      </div>
+
+      <div class="options">
+        <div class="row">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="pvp">2 Players</option>
+            <option value="pvc-easy">Vs Computer (Easy)</option>
+            <option value="pvc-hard">Vs Computer (Hard)</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="aiSymbol">Computer plays as</label>
+          <select id="aiSymbol">
+            <option value="X">X</option>
+            <option value="O">O</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="start">Start</label>
+          <select id="start">
+            <option value="O">O</option>
+            <option value="X">X</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="neon">🔥 Neon Hacker</option>
+            <option value="sun">🌅 Sunset</option>
+            <option value="ocean">🌊 Ocean</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="animations" checked> Animations</label>
+        </div>
+
+        <div class="row small-note">⚡ 1–9 keys | Ctrl+Z undo | PWA installable</div>
+      </div>
+    </aside>
+
+    <main class="board-wrap">
+      <div class="turn-indicator" aria-live="polite">
+        <span id="turnText">O's turn</span>
+        <span class="turn-dot turn-o" id="turnDot" aria-hidden="true"></span>
+      </div>
+
+      <div class="board-area">
+        <div class="board" id="board" role="grid" aria-label="tic tac toe board"></div>
+        <svg id="winLine" class="win-line" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+          <path id="winPath" d="" stroke="transparent" stroke-width="8" fill="none" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="footer-controls">
+        <button class="btn ghost" id="newRoundBtn">New Round</button>
+        <button class="btn" id="soundToggle">🔊 Sound</button>
+      </div>
+    </main>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <script src="app.js" defer></script>
+</body>
+</html>
